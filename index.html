@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayMed — Programme Musculation</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0A;
+  --white:#F5F4F0;
+  --red:#E83A2E;
+  --red2:#FF6B5E;
+  --gray1:#1A1A1A;
+  --gray2:#2A2A2A;
+  --gray3:#444;
+  --gray4:#888;
+  --gray5:#BDBDBD;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;border-bottom:0.5px solid rgba(255,255,255,0.08);background:rgba(10,10,10,0.92);backdrop-filter:blur(8px);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.04em;color:var(--white);}
+.logo span{color:var(--red);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:13px;color:var(--gray5);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{font-size:13px;padding:8px 20px;border:1px solid var(--red);color:var(--red);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:all .2s;}
+.nav-cta:hover{background:var(--red);color:var(--white);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 2.5rem 4rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:var(--black);}
+.hero-lines{position:absolute;inset:0;opacity:0.04;}
+.hero-lines line{stroke:white;stroke-width:1;}
+.hero-badge{font-family:'Space Mono',monospace;font-size:11px;color:var(--red);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem;}
+.hero-badge::before{content:'';display:block;width:32px;height:1px;background:var(--red);}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,10rem);line-height:.92;letter-spacing:0.01em;margin-bottom:1.5rem;}
+.hero-title em{color:var(--red);font-style:normal;}
+.hero-sub{font-size:1.05rem;color:var(--gray5);max-width:480px;margin-bottom:2.5rem;font-weight:300;line-height:1.7;}
+.hero-stats{display:flex;gap:3rem;border-top:0.5px solid rgba(255,255,255,0.12);padding-top:1.5rem;}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--red);display:block;}
+.stat-lbl{font-size:12px;color:var(--gray4);letter-spacing:0.08em;text-transform:uppercase;}
+.hero-scroll{position:absolute;bottom:2rem;right:2.5rem;font-family:'Space Mono',monospace;font-size:10px;color:var(--gray4);letter-spacing:0.1em;writing-mode:vertical-rl;display:flex;align-items:center;gap:.5rem;}
+.hero-scroll::after{content:'';display:block;width:1px;height:40px;background:var(--gray4);}
+
+/* SECTION TITLES */
+.s-eyebrow{font-family:'Space Mono',monospace;font-size:11px;color:var(--red);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:.75rem;}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1;margin-bottom:1.25rem;}
+.s-body{font-size:.95rem;color:var(--gray5);font-weight:300;line-height:1.75;max-width:520px;}
+
+/* SECTION PADDING */
+section{padding:6rem 2.5rem;}
+section+section{padding-top:0;}
+
+/* PROGRAMME */
+.prog-section{background:var(--gray1);}
+.prog-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem;}
+.week-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--gray3);border:1px solid var(--gray3);}
+.day-col{background:var(--gray1);padding:1.5rem;}
+.day-col.rest{background:rgba(255,255,255,0.02);}
+.day-head{border-bottom:1px solid var(--gray3);padding-bottom:.75rem;margin-bottom:1rem;}
+.day-name{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.04em;}
+.day-sub{font-size:11px;color:var(--gray4);text-transform:uppercase;letter-spacing:.08em;}
+.day-type{display:inline-block;font-size:10px;padding:3px 8px;letter-spacing:.08em;text-transform:uppercase;margin-top:.5rem;}
+.push-tag{background:rgba(232,58,46,0.12);color:var(--red2);border:0.5px solid rgba(232,58,46,0.3);}
+.pull-tag{background:rgba(29,158,117,0.12);color:#5DCAA5;border:0.5px solid rgba(29,158,117,0.3);}
+.rest-tag{background:rgba(255,255,255,0.04);color:var(--gray4);border:0.5px solid rgba(255,255,255,0.08);}
+.exo-list{list-style:none;}
+.exo-item{display:flex;gap:.75rem;align-items:flex-start;padding:.5rem 0;border-bottom:0.5px solid rgba(255,255,255,0.05);}
+.exo-item:last-child{border-bottom:none;}
+.exo-dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:6px;}
+.exo-name{font-size:13px;line-height:1.4;color:var(--gray5);}
+.exo-sets{font-family:'Space Mono',monospace;font-size:10px;color:var(--red);margin-top:2px;}
+.musclewiki-btn{display:inline-flex;align-items:center;gap:.5rem;font-size:11px;padding:6px 12px;border:0.5px solid rgba(255,255,255,0.15);color:var(--gray5);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:all .2s;margin-top:.75rem;}
+.musclewiki-btn:hover{border-color:var(--red);color:var(--red);}
+.musclewiki-btn svg{width:12px;height:12px;flex-shrink:0;}
+.exo-rest{display:inline-flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:10px;color:var(--gray4);margin-top:3px;}
+.exo-rest svg{width:10px;height:10px;opacity:.6;flex-shrink:0;}
+.rest-section{margin-top:1.25rem;padding-top:1rem;border-top:0.5px solid rgba(255,255,255,0.06);}
+.rest-rule{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px;}
+.rest-rule-label{color:var(--gray4);}
+.rest-rule-val{font-family:'Space Mono',monospace;font-size:11px;color:var(--gray5);}
+.rest-title{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--gray4);margin-bottom:.5rem;}
+
+/* MUSCLES */
+.muscles-section{background:var(--black);}
+.muscles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--gray3);border:1px solid var(--gray3);margin-top:3rem;}
+.muscle-card{background:var(--black);padding:1.75rem;}
+.mc-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.mc-icon{width:36px;height:36px;border:1px solid var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mc-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.04em;}
+.mc-prio{font-size:10px;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;}
+.mc-bar-wrap{height:3px;background:var(--gray2);margin-bottom:4px;}
+.mc-bar{height:3px;background:var(--red);transition:width 1s ease;}
+.mc-pct{font-family:'Space Mono',monospace;font-size:10px;color:var(--gray4);}
+
+/* RULES */
+.rules-section{background:var(--gray1);}
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem;}
+.rule-card{padding:1.75rem;border:0.5px solid rgba(255,255,255,0.08);position:relative;overflow:hidden;}
+.rule-card::before{content:attr(data-n);position:absolute;bottom:-.5rem;right:1rem;font-family:'Bebas Neue',sans-serif;font-size:6rem;color:rgba(255,255,255,0.03);line-height:1;}
+.rule-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.04em;margin-bottom:.5rem;}
+.rule-body{font-size:13px;color:var(--gray5);line-height:1.7;}
+
+/* MUSCLEWIKI CTA */
+.mw-section{background:var(--black);border-top:1px solid var(--gray2);}
+.mw-inner{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;}
+.mw-link{display:inline-flex;align-items:center;gap:1rem;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;color:var(--white);text-decoration:none;border:1px solid rgba(255,255,255,0.15);padding:1rem 2rem;transition:all .2s;}
+.mw-link:hover{border-color:var(--red);color:var(--red);}
+.mw-link span{font-size:1.5rem;}
+
+/* FOOTER */
+footer{background:var(--gray1);padding:2rem 2.5rem;border-top:0.5px solid var(--gray2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+footer .logo{font-size:1.3rem;}
+.footer-note{font-size:12px;color:var(--gray4);}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* GRID DIAGONAL ACCENT */
+.hero::after{content:'';position:absolute;top:0;right:0;width:40vw;height:100%;background:linear-gradient(135deg,transparent 60%,rgba(232,58,46,0.03) 100%);pointer-events:none;}
+
+@media(max-width:900px){
+  .week-grid{grid-template-columns:repeat(2,1fr);}
+  nav .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .week-grid{grid-template-columns:1fr;}
+  section{padding:4rem 1.25rem;}
+  nav{padding:1rem 1.25rem;}
+  .hero{padding:0 1.25rem 3rem;}
+  .hero-stats{gap:1.5rem;}
+  .mw-inner{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Play<span>Med</span></div>
+  <ul class="nav-links">
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#muscles">Muscles</a></li>
+    <li><a href="#regles">Règles</a></li>
+    <li><a href="#ressources">Ressources</a></li>
+  </ul>
+  <a href="https://musclewiki.com/fr-fr/exercises/chest" target="_blank" class="nav-cta">Voir les mouvements</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <svg class="hero-lines" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <line x1="0" y1="200" x2="1440" y2="200"/>
+    <line x1="0" y1="500" x2="1440" y2="500"/>
+    <line x1="0" y1="800" x2="1440" y2="800"/>
+    <line x1="360" y1="0" x2="360" y2="900"/>
+    <line x1="720" y1="0" x2="720" y2="900"/>
+    <line x1="1080" y1="0" x2="1080" y2="900"/>
+  </svg>
+  <div style="position:relative;z-index:2;">
+    <div class="hero-badge">Programme débutant — Prise de masse haut du corps</div>
+    <h1 class="hero-title">Deviens<br><em>plus épais.</em><br>Plus massif.</h1>
+    <p class="hero-sub">1m89, 83 kg, zéro expérience. Un programme Push/Pull sur 4 séances par semaine, calibré pour épaissir le haut du corps en profondeur.</p>
+    <div class="hero-stats">
+      <div><span class="stat-val">4</span><span class="stat-lbl">Séances / semaine</span></div>
+      <div><span class="stat-val">20</span><span class="stat-lbl">Exercices au total</span></div>
+      <div><span class="stat-val">12</span><span class="stat-lbl">Semaines de progression</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">Défiler</div>
+</section>
+
+<!-- PROGRAMME -->
+<section class="prog-section" id="programme">
+  <div class="prog-header reveal">
+    <div>
+      <div class="s-eyebrow">Semaine type</div>
+      <h2 class="s-title">Le programme</h2>
+    </div>
+    <p class="s-body">Chaque séance dure 50 à 65 minutes. Les jours de repos sont aussi importants que les séances — c'est là que le muscle pousse.</p>
+  </div>
+
+  <div class="week-grid reveal">
+
+    <!-- LUNDI -->
+    <div class="day-col">
+      <div class="day-head">
+        <div class="day-sub">Lundi</div>
+        <div class="day-name">Séance A</div>
+        <div class="day-type push-tag">Push</div>
+      </div>
+      <ul class="exo-list">
+        <li class="exo-item">
+          <div class="exo-dot"></div>
+          <div>
+            <div class="exo-name">Développé couché haltères</div>
+            <div class="exo-sets">4 × 8-10</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2 min entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot"></div>
+          <div>
+            <div class="exo-name">Pompes</div>
+            <div class="exo-sets">3 × max</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>90 s entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot"></div>
+          <div>
+            <div class="exo-name">Élévations latérales</div>
+            <div class="exo-sets">3 × 12-15</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>60 s entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot"></div>
+          <div>
+            <div class="exo-name">Développé militaire</div>
+            <div class="exo-sets">3 × 10-12</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2 min entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot"></div>
+          <div>
+            <div class="exo-name">Extensions triceps poulie</div>
+            <div class="exo-sets">3 × 12-15</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>60 s entre séries</div>
+          </div>
+        </li>
+      </ul>
+      <div class="rest-section">
+        <div class="rest-title">Récap temps de repos</div>
+        <div class="rest-rule"><span class="rest-rule-label">Exercices polyarticulaires</span><span class="rest-rule-val">2 min</span></div>
+        <div class="rest-rule"><span class="rest-rule-label">Exercices d'isolation</span><span class="rest-rule-val">60 – 90 s</span></div>
+        <div class="rest-rule"><span class="rest-rule-label">Entre exercices</span><span class="rest-rule-val">2 – 3 min</span></div>
+      </div>
+      <a href="https://musclewiki.com/fr-fr/exercises/chest" target="_blank" class="musclewiki-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Voir les mouvements
+      </a>
+    </div>
+
+    <!-- MARDI -->
+    <div class="day-col">
+      <div class="day-head">
+        <div class="day-sub">Mardi</div>
+        <div class="day-name">Séance B</div>
+        <div class="day-type pull-tag">Pull</div>
+      </div>
+      <ul class="exo-list">
+        <li class="exo-item">
+          <div class="exo-dot" style="background:#5DCAA5;"></div>
+          <div>
+            <div class="exo-name">Tractions assistées</div>
+            <div class="exo-sets" style="color:#5DCAA5;">4 × 6-10</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2 min entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot" style="background:#5DCAA5;"></div>
+          <div>
+            <div class="exo-name">Rowing haltère unilatéral</div>
+            <div class="exo-sets" style="color:#5DCAA5;">4 × 10/côté</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>90 s entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot" style="background:#5DCAA5;"></div>
+          <div>
+            <div class="exo-name">Tirage poitrine poulie</div>
+            <div class="exo-sets" style="color:#5DCAA5;">3 × 12</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>90 s entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot" style="background:#5DCAA5;"></div>
+          <div>
+            <div class="exo-name">Curl biceps haltères</div>
+            <div class="exo-sets" style="color:#5DCAA5;">3 × 12</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>60 s entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot" style="background:#5DCAA5;"></div>
+          <div>
+            <div class="exo-name">Shrugs haltères</div>
+            <div class="exo-sets" style="color:#5DCAA5;">3 × 15</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>60 s entre séries</div>
+          </div>
+        </li>
+      </ul>
+      <div class="rest-section">
+        <div class="rest-title">Récap temps de repos</div>
+        <div class="rest-rule"><span class="rest-rule-label">Tractions / rowing</span><span class="rest-rule-val">2 min</span></div>
+        <div class="rest-rule"><span class="rest-rule-label">Tirage / curl / shrugs</span><span class="rest-rule-val">60 – 90 s</span></div>
+        <div class="rest-rule"><span class="rest-rule-label">Entre exercices</span><span class="rest-rule-val">2 – 3 min</span></div>
+      </div>
+      <a href="https://musclewiki.com/fr-fr/exercises/back" target="_blank" class="musclewiki-btn" style="border-color:rgba(93,202,165,0.3);color:#5DCAA5;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Voir les mouvements
+      </a>
+    </div>
+
+    <!-- JEUDI -->
+    <div class="day-col">
+      <div class="day-head">
+        <div class="day-sub">Jeudi</div>
+        <div class="day-name">Séance C</div>
+        <div class="day-type push-tag">Push</div>
+      </div>
+      <ul class="exo-list">
+        <li class="exo-item">
+          <div class="exo-dot"></div>
+          <div>
+            <div class="exo-name">Développé incliné haltères</div>
+            <div class="exo-sets">4 × 10-12</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2 min entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot"></div>
+          <div>
+            <div class="exo-name">Écarté couché haltères</div>
+            <div class="exo-sets">3 × 12-15</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>60 s entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot"></div>
+          <div>
+            <div class="exo-name">Développé militaire barre</div>
+            <div class="exo-sets">4 × 8-10</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2 min entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot"></div>
+          <div>
+            <div class="exo-name">Élévations frontales</div>
+            <div class="exo-sets">3 × 12</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>60 s entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot"></div>
+          <div>
+            <div class="exo-name">Dips entre bancs</div>
+            <div class="exo-sets">3 × max</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>90 s entre séries</div>
+          </div>
+        </li>
+      </ul>
+      <div class="rest-section">
+        <div class="rest-title">Récap temps de repos</div>
+        <div class="rest-rule"><span class="rest-rule-label">Développé / militaire</span><span class="rest-rule-val">2 min</span></div>
+        <div class="rest-rule"><span class="rest-rule-label">Écarté / élévations / dips</span><span class="rest-rule-val">60 – 90 s</span></div>
+        <div class="rest-rule"><span class="rest-rule-label">Entre exercices</span><span class="rest-rule-val">2 – 3 min</span></div>
+      </div>
+      <a href="https://musclewiki.com/fr-fr/exercises/shoulders" target="_blank" class="musclewiki-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Voir les mouvements
+      </a>
+    </div>
+
+    <!-- VENDREDI -->
+    <div class="day-col">
+      <div class="day-head">
+        <div class="day-sub">Vendredi</div>
+        <div class="day-name">Séance D</div>
+        <div class="day-type pull-tag">Pull + Épaules</div>
+      </div>
+      <ul class="exo-list">
+        <li class="exo-item">
+          <div class="exo-dot" style="background:#5DCAA5;"></div>
+          <div>
+            <div class="exo-name">Soulevé de terre roumain</div>
+            <div class="exo-sets" style="color:#5DCAA5;">4 × 10</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2 – 3 min entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot" style="background:#5DCAA5;"></div>
+          <div>
+            <div class="exo-name">Rowing barre/machine</div>
+            <div class="exo-sets" style="color:#5DCAA5;">4 × 8-10</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>2 min entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot" style="background:#5DCAA5;"></div>
+          <div>
+            <div class="exo-name">Face pulls à la poulie</div>
+            <div class="exo-sets" style="color:#5DCAA5;">3 × 15</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>60 s entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot" style="background:#5DCAA5;"></div>
+          <div>
+            <div class="exo-name">Curl marteau haltères</div>
+            <div class="exo-sets" style="color:#5DCAA5;">3 × 12</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>60 s entre séries</div>
+          </div>
+        </li>
+        <li class="exo-item">
+          <div class="exo-dot" style="background:#5DCAA5;"></div>
+          <div>
+            <div class="exo-name">Tirage horizontal poulie</div>
+            <div class="exo-sets" style="color:#5DCAA5;">3 × 12-15</div>
+            <div class="exo-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>90 s entre séries</div>
+          </div>
+        </li>
+      </ul>
+      <div class="rest-section">
+        <div class="rest-title">Récap temps de repos</div>
+        <div class="rest-rule"><span class="rest-rule-label">Soulevé / rowing</span><span class="rest-rule-val">2 – 3 min</span></div>
+        <div class="rest-rule"><span class="rest-rule-label">Face pulls / curl / tirage</span><span class="rest-rule-val">60 – 90 s</span></div>
+        <div class="rest-rule"><span class="rest-rule-label">Entre exercices</span><span class="rest-rule-val">2 – 3 min</span></div>
+      </div>
+      <a href="https://musclewiki.com/fr-fr/exercises/back" target="_blank" class="musclewiki-btn" style="border-color:rgba(93,202,165,0.3);color:#5DCAA5;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Voir les mouvements
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- MUSCLES PRIORITAIRES -->
+<section class="muscles-section" id="muscles">
+  <div class="reveal">
+    <div class="s-eyebrow">Anatomie de l'objectif</div>
+    <h2 class="s-title">Muscles prioritaires</h2>
+    <p class="s-body">À 1m89/83 kg, l'épaisseur vient de ces groupes. Le programme les stimule chacun deux fois par semaine.</p>
+  </div>
+  <div class="muscles-grid reveal">
+    <div class="muscle-card">
+      <div class="mc-head">
+        <div class="mc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6l9-3 9 3M3 18l9 3 9-3"/></svg>
+        </div>
+        <div class="mc-name">Trapèzes</div>
+      </div>
+      <div class="mc-prio">Priorité absolue — épaisseur visible</div>
+      <div class="mc-bar-wrap"><div class="mc-bar" data-w="95" style="width:0%"></div></div>
+      <div class="mc-pct">95% de priorité</div>
+    </div>
+    <div class="muscle-card">
+      <div class="mc-head">
+        <div class="mc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5 12h14"/></svg>
+        </div>
+        <div class="mc-name">Deltoïdes</div>
+      </div>
+      <div class="mc-prio">Largeur + rondeur des épaules</div>
+      <div class="mc-bar-wrap"><div class="mc-bar" data-w="90" style="width:0%"></div></div>
+      <div class="mc-pct">90% de priorité</div>
+    </div>
+    <div class="muscle-card">
+      <div class="mc-head">
+        <div class="mc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="8" rx="2"/></svg>
+        </div>
+        <div class="mc-name">Grand dorsal</div>
+      </div>
+      <div class="mc-prio">Dos en V — impression de masse</div>
+      <div class="mc-bar-wrap"><div class="mc-bar" data-w="88" style="width:0%"></div></div>
+      <div class="mc-pct">88% de priorité</div>
+    </div>
+    <div class="muscle-card">
+      <div class="mc-head">
+        <div class="mc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round"><path d="M3 6l9 6 9-6"/><path d="M3 18l9-6 9 6"/></svg>
+        </div>
+        <div class="mc-name">Pectoraux</div>
+      </div>
+      <div class="mc-prio">Épaisseur de face — coffre</div>
+      <div class="mc-bar-wrap"><div class="mc-bar" data-w="85" style="width:0%"></div></div>
+      <div class="mc-pct">85% de priorité</div>
+    </div>
+    <div class="muscle-card">
+      <div class="mc-head">
+        <div class="mc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M8 7l4-4 4 4"/></svg>
+        </div>
+        <div class="mc-name">Biceps / Triceps</div>
+      </div>
+      <div class="mc-prio">Volume des bras</div>
+      <div class="mc-bar-wrap"><div class="mc-bar" data-w="75" style="width:0%"></div></div>
+      <div class="mc-pct">75% de priorité</div>
+    </div>
+    <div class="muscle-card">
+      <div class="mc-head">
+        <div class="mc-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4z"/></svg>
+        </div>
+        <div class="mc-name">Rhomboïdes</div>
+      </div>
+      <div class="mc-prio">Posture + épaisseur du dos</div>
+      <div class="mc-bar-wrap"><div class="mc-bar" data-w="70" style="width:0%"></div></div>
+      <div class="mc-pct">70% de priorité</div>
+    </div>
+  </div>
+</section>
+
+<!-- RÈGLES -->
+<section class="rules-section" id="regles">
+  <div class="reveal">
+    <div class="s-eyebrow">Les fondamentaux</div>
+    <h2 class="s-title">6 règles non négociables</h2>
+  </div>
+  <div class="rules-grid reveal">
+    <div class="rule-card" data-n="01">
+      <div class="rule-title">Commence léger, toujours</div>
+      <div class="rule-body">Les premières semaines servent à maîtriser les mouvements, pas à soulever lourd. Un mauvais mouvement lourd = blessure = mois perdus.</div>
+    </div>
+    <div class="rule-card" data-n="02">
+      <div class="rule-title">Progression linéaire</div>
+      <div class="rule-body">+2,5 kg dès que tu complètes toutes les reps proprement. C'est la seule métrique qui compte en débutant. Chaque séance doit battre la précédente.</div>
+    </div>
+    <div class="rule-card" data-n="03">
+      <div class="rule-title">Temps de repos</div>
+      <div class="rule-body">2 minutes sur les exercices polyarticulaires. 60-90s sur les isolations. Le repos n'est pas optionnel — c'est quand tu récupères la force pour la série suivante.</div>
+    </div>
+    <div class="rule-card" data-n="04">
+      <div class="rule-title">Tempo contrôlé</div>
+      <div class="rule-body">Descend en 2-3 secondes, pause 1s, remonte de façon explosive. Ne balance jamais les poids — tu trompes uniquement tes propres muscles.</div>
+    </div>
+    <div class="rule-card" data-n="05">
+      <div class="rule-title">Le sommeil = la croissance</div>
+      <div class="rule-body">7-9h minimum par nuit. Sans sommeil, il n'y a pas de synthèse protéique correcte, pas de testostérone, pas de muscle. Aucun supplément ne compense ça.</div>
+    </div>
+    <div class="rule-card" data-n="06">
+      <div class="rule-title">2g de protéines / kg / jour</div>
+      <div class="rule-body">Pour 83 kg, c'est 166g/jour. Poulet, œufs, thon, steak, fromage blanc. Sans apport protéique suffisant, l'entraînement ne construit rien.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSCLEWIKI CTA -->
+<section class="mw-section" id="ressources">
+  <div class="mw-inner reveal">
+    <div>
+      <div class="s-eyebrow">Ressource externe</div>
+      <h2 class="s-title" style="font-size:2.5rem;">Voir chaque mouvement<br>en vidéo</h2>
+      <p class="s-body">MuscleWiki montre l'exécution précise de chaque exercice avec les muscles travaillés en surbrillance. Indispensable pour les débutants.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <a href="https://musclewiki.com/fr-fr/exercises/chest" target="_blank" class="mw-link">
+        <span>→</span> Pectoraux &amp; Push
+      </a>
+      <a href="https://musclewiki.com/fr-fr/exercises/back" target="_blank" class="mw-link">
+        <span>→</span> Dos &amp; Pull
+      </a>
+      <a href="https://musclewiki.com/fr-fr/exercises/shoulders" target="_blank" class="mw-link">
+        <span>→</span> Épaules
+      </a>
+      <a href="https://musclewiki.com/fr-fr/exercises/biceps" target="_blank" class="mw-link">
+        <span>→</span> Biceps &amp; Triceps
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Play<span>Med</span></div>
+  <div class="footer-note">Programme débutant — Haut du corps — 4 séances/semaine</div>
+  <div class="footer-note">Données musculaires via <a href="https://musclewiki.com" target="_blank" style="color:var(--red);text-decoration:none;">MuscleWiki</a></div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.mc-bar').forEach(b=>{
+        b.style.width=b.dataset.w+'%';
+      });
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.muscles-grid').forEach(el=>barObs.observe(el));
+</script>
+</body>
+</html>
